@@ -1,7 +1,7 @@
 import Flutter
 import UIKit
 
-/// iOS implementation of the `dynamic_app_icon` plugin.
+/// iOS implementation of the `adaptive_app_icon` plugin.
 ///
 /// Backed by `UIApplication.setAlternateIconName(_:)`. Note that iOS always
 /// shows a system confirmation alert when the icon changes — this is enforced

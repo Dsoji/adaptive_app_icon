@@ -1,4 +1,4 @@
-# dynamic_app_icon
+# adaptive_app_icon
 
 Switch your app's home-screen icon at runtime between **pre-bundled** variants —
 with a config-driven codegen system, a type-safe [Pigeon](https://pub.dev/packages/pigeon)
@@ -43,12 +43,12 @@ bridge, and a drop-in gallery widget for icon selection.
 
 ## Quick start (3 steps)
 
-### 1. Declare your icons in `dynamic_app_icon.yaml`
+### 1. Declare your icons in `adaptive_app_icon.yaml`
 
 Create this file at your project root:
 
 ```yaml
-dynamic_app_icon:
+adaptive_app_icon:
   icons:
     # The first entry (or one with `default: true`) is the primary icon.
     - name: default
@@ -67,7 +67,7 @@ dynamic_app_icon:
 ### 2. Run the codegen
 
 ```sh
-dart run dynamic_app_icon:generate_icon_config
+dart run adaptive_app_icon:generate_icon_config
 ```
 
 This **automatically**:
@@ -75,7 +75,7 @@ This **automatically**:
 - Injects `CFBundleIcons` / `CFBundleAlternateIcons` into `ios/Runner/Info.plist`.
 - Injects `<activity-alias>` blocks into `android/app/src/main/AndroidManifest.xml`
   (one enabled default, the rest disabled), wrapped in
-  `dynamic_app_icon:begin/end` markers so re-runs stay idempotent.
+  `adaptive_app_icon:begin/end` markers so re-runs stay idempotent.
 - Generates `lib/app_icons.g.dart` — a typed `List<AppIconAsset>` plus the
   Android component map and an `initDynamicAppIcon()` helper. **No raw strings
   downstream.**
@@ -88,7 +88,7 @@ Re-run it any time you change the YAML.
 ### 3. Register the config and drop in the gallery
 
 ```dart
-import 'package:dynamic_app_icon/dynamic_app_icon.dart';
+import 'package:adaptive_app_icon/adaptive_app_icon.dart';
 import 'app_icons.g.dart'; // generated
 
 void main() {
@@ -218,4 +218,4 @@ dart run pigeon --input pigeons/messages.dart
 
 See [`example/`](example/) for a working app with three icon variants, the
 gallery wired onto a settings screen, and cold-start state restoration.
-# dynamic_app_icon
+# adaptive_app_icon

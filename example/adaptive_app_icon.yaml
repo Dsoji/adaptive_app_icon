@@ -1,8 +1,8 @@
 # Declare every bundled icon variant once. Then run:
-#   dart run dynamic_app_icon:generate_icon_config --project .
+#   dart run adaptive_app_icon:generate_icon_config --project .
 # (from this directory) to wire up Info.plist, AndroidManifest.xml, and the
 # generated Dart config.
-dynamic_app_icon:
+adaptive_app_icon:
   icons:
     # The first entry (or one with `default: true`) is the primary icon.
     # Sun is the default icon shown on a fresh install.

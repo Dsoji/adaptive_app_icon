@@ -1,7 +1,7 @@
 import 'package:flutter/foundation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-import 'dynamic_app_icon_platform.dart';
+import 'adaptive_app_icon_platform.dart';
 import 'generated/messages.g.dart';
 import 'models/app_icon_asset.dart';
 import 'models/dynamic_icon_component.dart';
@@ -31,7 +31,7 @@ class DynamicAppIcon {
   static List<AppIconAsset> _icons = const <AppIconAsset>[];
   static List<DynamicIconComponent> _components = const <DynamicIconComponent>[];
 
-  static const String _prefsKey = 'dynamic_app_icon.selected_icon';
+  static const String _prefsKey = 'adaptive_app_icon.selected_icon';
 
   /// Registers the generated icon config.
   ///

@@ -1,1 +1,1 @@
-rootProject.name = 'dynamic_app_icon'
+rootProject.name = 'adaptive_app_icon'

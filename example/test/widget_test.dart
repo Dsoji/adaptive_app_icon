@@ -3,9 +3,9 @@
 // We inject a fake platform backend so the screen's restore flow resolves
 // deterministically (no real method channel in a unit-test binder).
 // ignore_for_file: implementation_imports
-import 'package:dynamic_app_icon/dynamic_app_icon.dart';
-import 'package:dynamic_app_icon/src/dynamic_app_icon_platform.dart';
-import 'package:dynamic_app_icon/src/generated/messages.g.dart';
+import 'package:adaptive_app_icon/adaptive_app_icon.dart';
+import 'package:adaptive_app_icon/src/adaptive_app_icon_platform.dart';
+import 'package:adaptive_app_icon/src/generated/messages.g.dart';
 import 'package:dynamic_app_icon_example/app_icons.g.dart';
 import 'package:dynamic_app_icon_example/main.dart';
 import 'package:flutter_test/flutter_test.dart';

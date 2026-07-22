@@ -221,7 +221,7 @@ class DynamicAppIconHostApiSetup {
     /// Activates [SetIconRequest.iconName] (or the primary icon when null).
     ///
     /// Async because iOS reports success/failure through a completion handler.
-    let setIconChannel = FlutterBasicMessageChannel(name: "dev.flutter.pigeon.dynamic_app_icon.DynamicAppIconHostApi.setIcon\(channelSuffix)", binaryMessenger: binaryMessenger, codec: codec)
+    let setIconChannel = FlutterBasicMessageChannel(name: "dev.flutter.pigeon.adaptive_app_icon.DynamicAppIconHostApi.setIcon\(channelSuffix)", binaryMessenger: binaryMessenger, codec: codec)
     if let api = api {
       setIconChannel.setMessageHandler { message, reply in
         let args = message as! [Any?]
@@ -240,7 +240,7 @@ class DynamicAppIconHostApiSetup {
     }
     /// Returns the name of the currently active icon, or `null` if the primary
     /// icon is active.
-    let getIconChannel = FlutterBasicMessageChannel(name: "dev.flutter.pigeon.dynamic_app_icon.DynamicAppIconHostApi.getIcon\(channelSuffix)", binaryMessenger: binaryMessenger, codec: codec)
+    let getIconChannel = FlutterBasicMessageChannel(name: "dev.flutter.pigeon.adaptive_app_icon.DynamicAppIconHostApi.getIcon\(channelSuffix)", binaryMessenger: binaryMessenger, codec: codec)
     if let api = api {
       getIconChannel.setMessageHandler { message, reply in
         let args = message as! [Any?]
@@ -256,7 +256,7 @@ class DynamicAppIconHostApiSetup {
       getIconChannel.setMessageHandler(nil)
     }
     /// Whether alternate icons are supported on this device/config.
-    let isSupportedChannel = FlutterBasicMessageChannel(name: "dev.flutter.pigeon.dynamic_app_icon.DynamicAppIconHostApi.isSupported\(channelSuffix)", binaryMessenger: binaryMessenger, codec: codec)
+    let isSupportedChannel = FlutterBasicMessageChannel(name: "dev.flutter.pigeon.adaptive_app_icon.DynamicAppIconHostApi.isSupported\(channelSuffix)", binaryMessenger: binaryMessenger, codec: codec)
     if let api = api {
       isSupportedChannel.setMessageHandler { _, reply in
         do {

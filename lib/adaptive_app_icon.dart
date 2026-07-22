@@ -9,7 +9,7 @@
 /// * [AppIconAsset] — the generated, UI-facing icon model.
 library;
 
-export 'src/dynamic_app_icon_api.dart' show DynamicAppIcon;
+export 'src/adaptive_app_icon_api.dart' show DynamicAppIcon;
 export 'src/generated/messages.g.dart' show AndroidApplyMode;
 export 'src/models/app_icon_asset.dart';
 export 'src/models/dynamic_icon_component.dart';

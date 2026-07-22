@@ -9,7 +9,7 @@
         </activity>
         <!-- Don't delete the meta-data below.
              This is used by the Flutter tool to generate GeneratedPluginRegistrant.java -->
-        <!-- dynamic_app_icon:begin (generated - do not edit) -->
+        <!-- adaptive_app_icon:begin (generated - do not edit) -->
         <activity-alias android:name="com.sojku.dynamic_app_icon_example.MainActivitySun" android:enabled="true" android:exported="true" android:icon="@mipmap/ic_launcher" android:label="dynamic_app_icon_example" android:targetActivity="com.sojku.dynamic_app_icon_example.MainActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN"/>
@@ -28,7 +28,7 @@
                 <category android:name="android.intent.category.LAUNCHER"/>
             </intent-filter>
         </activity-alias>
-        <!-- dynamic_app_icon:end -->
+        <!-- adaptive_app_icon:end -->
         <meta-data android:name="flutterEmbedding" android:value="2"/>
     </application>
     <!-- Required to query activities that can process text, see:

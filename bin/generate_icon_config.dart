@@ -1,4 +1,4 @@
-// Entry point for `dart run dynamic_app_icon:generate_icon_config`.
+// Entry point for `dart run adaptive_app_icon:generate_icon_config`.
 //
 // The real implementation lives in tool/codegen/ so it can also be invoked
 // directly during development.

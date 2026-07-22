@@ -1,6 +1,6 @@
 import 'dart:io' show Platform;
 
-import 'package:dynamic_app_icon/dynamic_app_icon.dart';
+import 'package:adaptive_app_icon/adaptive_app_icon.dart';
 import 'package:flutter/material.dart';
 
 import 'app_icons.g.dart';
@@ -18,7 +18,7 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'dynamic_app_icon example',
+      title: 'adaptive_app_icon example',
       theme: ThemeData(
         colorSchemeSeed: Colors.indigo,
         useMaterial3: true,

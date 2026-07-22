@@ -1,7 +1,7 @@
 /// A single, selectable app-icon variant.
 ///
 /// Instances are produced by the codegen script (into `app_icons.g.dart`) from
-/// your `dynamic_app_icon.yaml`; you rarely construct them by hand. Pass the
+/// your `adaptive_app_icon.yaml`; you rarely construct them by hand. Pass the
 /// generated list straight into [IconGallery].
 ///
 /// This is the flat, UI-facing model: it carries only what the gallery needs to

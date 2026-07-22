@@ -1,10 +1,11 @@
-name: dynamic_app_icon
+name: adaptive_app_icon
 description: >-
   Switch your app's home-screen icon at runtime between pre-bundled variants,
   with a config-driven codegen system and a drop-in icon gallery widget.
 version: 0.0.1
-homepage: https://github.com/opensaucery/dynamic_app_icon
-repository: https://github.com/opensaucery/dynamic_app_icon
+homepage: https://github.com/Dsoji/adaptive_app_icon
+repository: https://github.com/Dsoji/adaptive_app_icon
+issue_tracker: https://github.com/Dsoji/adaptive_app_icon/issues
 topics:
   - icons
   - app-icon
@@ -24,7 +25,7 @@ dependencies:
   shared_preferences: ^2.3.0
   # Used by the `generate_icon_config` executable (bin/). These are pure-Dart
   # and must be regular dependencies so consumers can run the codegen via
-  # `dart run dynamic_app_icon:generate_icon_config`.
+  # `dart run adaptive_app_icon:generate_icon_config`.
   yaml: ^3.1.2
   xml: ^6.5.0
   path: ^1.9.0
@@ -42,7 +43,7 @@ flutter:
   plugin:
     platforms:
       android:
-        package: com.sojku.dynamic_app_icon
+        package: com.sojku.adaptive_app_icon
         pluginClass: DynamicAppIconPlugin
       ios:
         pluginClass: DynamicAppIconPlugin

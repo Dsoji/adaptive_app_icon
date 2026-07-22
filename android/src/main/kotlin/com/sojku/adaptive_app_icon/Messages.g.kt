@@ -2,7 +2,7 @@
 // See also: https://pub.dev/packages/pigeon
 @file:Suppress("UNCHECKED_CAST", "ArrayInDataClass")
 
-package com.sojku.dynamic_app_icon
+package com.sojku.adaptive_app_icon
 
 import android.util.Log
 import io.flutter.plugin.common.BasicMessageChannel
@@ -204,7 +204,7 @@ interface DynamicAppIconHostApi {
     fun setUp(binaryMessenger: BinaryMessenger, api: DynamicAppIconHostApi?, messageChannelSuffix: String = "") {
       val separatedMessageChannelSuffix = if (messageChannelSuffix.isNotEmpty()) ".$messageChannelSuffix" else ""
       run {
-        val channel = BasicMessageChannel<Any?>(binaryMessenger, "dev.flutter.pigeon.dynamic_app_icon.DynamicAppIconHostApi.setIcon$separatedMessageChannelSuffix", codec)
+        val channel = BasicMessageChannel<Any?>(binaryMessenger, "dev.flutter.pigeon.adaptive_app_icon.DynamicAppIconHostApi.setIcon$separatedMessageChannelSuffix", codec)
         if (api != null) {
           channel.setMessageHandler { message, reply ->
             val args = message as List<Any?>
@@ -223,7 +223,7 @@ interface DynamicAppIconHostApi {
         }
       }
       run {
-        val channel = BasicMessageChannel<Any?>(binaryMessenger, "dev.flutter.pigeon.dynamic_app_icon.DynamicAppIconHostApi.getIcon$separatedMessageChannelSuffix", codec)
+        val channel = BasicMessageChannel<Any?>(binaryMessenger, "dev.flutter.pigeon.adaptive_app_icon.DynamicAppIconHostApi.getIcon$separatedMessageChannelSuffix", codec)
         if (api != null) {
           channel.setMessageHandler { message, reply ->
             val args = message as List<Any?>
@@ -240,7 +240,7 @@ interface DynamicAppIconHostApi {
         }
       }
       run {
-        val channel = BasicMessageChannel<Any?>(binaryMessenger, "dev.flutter.pigeon.dynamic_app_icon.DynamicAppIconHostApi.isSupported$separatedMessageChannelSuffix", codec)
+        val channel = BasicMessageChannel<Any?>(binaryMessenger, "dev.flutter.pigeon.adaptive_app_icon.DynamicAppIconHostApi.isSupported$separatedMessageChannelSuffix", codec)
         if (api != null) {
           channel.setMessageHandler { _, reply ->
             val wrapped: List<Any?> = try {

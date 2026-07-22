@@ -1,9 +1,9 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND.
 //
 // Regenerate with:
-//   dart run dynamic_app_icon:generate_icon_config
+//   dart run adaptive_app_icon:generate_icon_config
 // ignore_for_file: type=lint
-import 'package:dynamic_app_icon/dynamic_app_icon.dart';
+import 'package:adaptive_app_icon/adaptive_app_icon.dart';
 
 /// All configured app-icon variants, in declaration order.
 const List<AppIconAsset> appIcons = <AppIconAsset>[

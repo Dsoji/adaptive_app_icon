@@ -7,7 +7,7 @@
 // Generated outputs (do not edit by hand):
 //   - lib/src/generated/messages.g.dart
 //   - ios/Classes/Messages.g.swift
-//   - android/src/main/kotlin/com/sojku/dynamic_app_icon/Messages.g.kt
+//   - android/src/main/kotlin/com/sojku/adaptive_app_icon/Messages.g.kt
 @ConfigurePigeon(
   PigeonOptions(
     dartOut: 'lib/src/generated/messages.g.dart',
@@ -15,9 +15,9 @@
     swiftOut: 'ios/Classes/Messages.g.swift',
     swiftOptions: SwiftOptions(),
     kotlinOut:
-        'android/src/main/kotlin/com/sojku/dynamic_app_icon/Messages.g.kt',
-    kotlinOptions: KotlinOptions(package: 'com.sojku.dynamic_app_icon'),
-    dartPackageName: 'dynamic_app_icon',
+        'android/src/main/kotlin/com/sojku/adaptive_app_icon/Messages.g.kt',
+    kotlinOptions: KotlinOptions(package: 'com.sojku.adaptive_app_icon'),
+    dartPackageName: 'adaptive_app_icon',
   ),
 )
 library;

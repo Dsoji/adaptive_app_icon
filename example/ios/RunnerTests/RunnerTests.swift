@@ -3,7 +3,7 @@ import UIKit
 import XCTest
 
 
-@testable import dynamic_app_icon
+@testable import adaptive_app_icon
 
 // This demonstrates a simple unit test of the Swift portion of this plugin's implementation.
 //

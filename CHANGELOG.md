@@ -8,8 +8,8 @@ Initial release.
   component. `androidApplyMode` chooses when the change lands: `whenBackgrounded`
   (default, no visible close) or `immediately` (app closes; the user reopens).
   `IconGallery.confirmChange` lets you gate a switch behind a dialog.
-* Config-driven codegen (`dart run dynamic_app_icon:generate_icon_config`) that
-  reads `dynamic_app_icon.yaml` and updates `Info.plist`, `AndroidManifest.xml`,
+* Config-driven codegen (`dart run adaptive_app_icon:generate_icon_config`) that
+  reads `adaptive_app_icon.yaml` and updates `Info.plist`, `AndroidManifest.xml`,
   and a typed `app_icons.g.dart`, with asset validation and an icon-count
   warning.
 * Type-safe native bridge generated with Pigeon.

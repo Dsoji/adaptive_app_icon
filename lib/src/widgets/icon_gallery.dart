@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../dynamic_app_icon_api.dart';
+import '../adaptive_app_icon_api.dart';
 import '../generated/messages.g.dart' show AndroidApplyMode;
 import '../models/app_icon_asset.dart';
 

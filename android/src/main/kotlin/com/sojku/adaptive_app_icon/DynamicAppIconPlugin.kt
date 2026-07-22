@@ -1,4 +1,4 @@
-package com.sojku.dynamic_app_icon
+package com.sojku.adaptive_app_icon
 
 import android.app.Activity
 import android.app.Application
@@ -9,7 +9,7 @@ import android.os.Bundle
 import io.flutter.embedding.engine.plugins.FlutterPlugin
 
 /**
- * Android implementation of the `dynamic_app_icon` plugin.
+ * Android implementation of the `adaptive_app_icon` plugin.
  *
  * Icon switching toggles `<activity-alias>` components with
  * [PackageManager.setComponentEnabledSetting]; exactly one launcher component is

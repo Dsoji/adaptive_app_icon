@@ -1,6 +1,6 @@
-// Codegen for dynamic_app_icon.
+// Codegen for adaptive_app_icon.
 //
-// Reads `dynamic_app_icon.yaml` and:
+// Reads `adaptive_app_icon.yaml` and:
 //   1. Injects CFBundleIcons + CFBundleAlternateIcons into ios/Runner/Info.plist
 //   2. Injects <activity-alias> blocks into android app AndroidManifest.xml
 //   3. Generates a typed Dart config (app_icons.g.dart)
@@ -8,14 +8,14 @@
 //      if they don't.
 //
 // Run from your app's project root:
-//   dart run dynamic_app_icon:generate_icon_config
+//   dart run adaptive_app_icon:generate_icon_config
 //
 // Or directly:
 //   dart run tool/codegen/generate_icon_config.dart --project example
 //
 // Flags:
 //   --project <dir>   Project root containing android/ and ios/ (default: .)
-//   --config <path>   Path to the YAML config (default: <project>/dynamic_app_icon.yaml)
+//   --config <path>   Path to the YAML config (default: <project>/adaptive_app_icon.yaml)
 //   --dart-out <path> Output Dart file (default: <project>/lib/app_icons.g.dart)
 //   --dry-run         Print what would change without writing
 //   --verbose         Extra logging
@@ -25,8 +25,8 @@ import 'package:path/path.dart' as p;
 import 'package:xml/xml.dart';
 import 'package:yaml/yaml.dart';
 
-const String _beginMarker = 'dynamic_app_icon:begin (generated - do not edit)';
-const String _endMarker = 'dynamic_app_icon:end';
+const String _beginMarker = 'adaptive_app_icon:begin (generated - do not edit)';
+const String _endMarker = 'adaptive_app_icon:end';
 
 /// One icon variant parsed from the YAML config.
 class IconSpec {
@@ -69,7 +69,7 @@ Future<void> generateIconConfig(List<String> args) async {
   }
 
   final projectDir = p.absolute(opts['project'] ?? '.');
-  final configPath = opts['config'] ?? p.join(projectDir, 'dynamic_app_icon.yaml');
+  final configPath = opts['config'] ?? p.join(projectDir, 'adaptive_app_icon.yaml');
   final dartOut = opts['dart-out'] ?? p.join(projectDir, 'lib', 'app_icons.g.dart');
   final dryRun = opts.containsKey('dry-run');
   final verbose = opts.containsKey('verbose');
@@ -109,7 +109,7 @@ Future<void> generateIconConfig(List<String> args) async {
 
     _log(dryRun ? '\n✅ Dry run complete (no files written).' : '\n✅ Done.');
   } on GenerateException catch (e) {
-    stderr.writeln('\n❌ dynamic_app_icon codegen failed:\n');
+    stderr.writeln('\n❌ adaptive_app_icon codegen failed:\n');
     for (final m in e.messages) {
       stderr.writeln('  • $m');
     }
@@ -150,16 +150,16 @@ List<IconSpec> _parseConfig(String configPath) {
   if (!file.existsSync()) {
     throw GenerateException([
       'Config file not found: $configPath',
-      'Create a `dynamic_app_icon.yaml` at your project root (see the README).',
+      'Create a `adaptive_app_icon.yaml` at your project root (see the README).',
     ]);
   }
 
   final doc = loadYaml(file.readAsStringSync());
-  final root = doc is YamlMap ? doc['dynamic_app_icon'] : null;
+  final root = doc is YamlMap ? doc['adaptive_app_icon'] : null;
   final rawIcons = root is YamlMap ? root['icons'] : null;
   if (rawIcons is! YamlList || rawIcons.isEmpty) {
     throw GenerateException([
-      'No icons found. Expected `dynamic_app_icon: > icons:` to be a non-empty '
+      'No icons found. Expected `adaptive_app_icon: > icons:` to be a non-empty '
           'list in $configPath.',
     ]);
   }
@@ -575,9 +575,9 @@ void _writeDartConfig(
     ..writeln('// GENERATED CODE - DO NOT MODIFY BY HAND.')
     ..writeln('//')
     ..writeln('// Regenerate with:')
-    ..writeln('//   dart run dynamic_app_icon:generate_icon_config')
+    ..writeln('//   dart run adaptive_app_icon:generate_icon_config')
     ..writeln('// ignore_for_file: type=lint')
-    ..writeln("import 'package:dynamic_app_icon/dynamic_app_icon.dart';")
+    ..writeln("import 'package:adaptive_app_icon/adaptive_app_icon.dart';")
     ..writeln()
     ..writeln('/// All configured app-icon variants, in declaration order.')
     ..writeln('const List<AppIconAsset> appIcons = <AppIconAsset>[');
@@ -642,14 +642,14 @@ void _log(String message) => stdout.writeln(message);
 
 void _printUsage() {
   stdout.writeln('''
-dynamic_app_icon codegen
+adaptive_app_icon codegen
 
 Usage:
-  dart run dynamic_app_icon:generate_icon_config [options]
+  dart run adaptive_app_icon:generate_icon_config [options]
 
 Options:
   --project <dir>    Project root with android/ and ios/ (default: .)
-  --config <path>    YAML config path (default: <project>/dynamic_app_icon.yaml)
+  --config <path>    YAML config path (default: <project>/adaptive_app_icon.yaml)
   --dart-out <path>  Output Dart file (default: <project>/lib/app_icons.g.dart)
   --dry-run          Show changes without writing
   --verbose, -v      Extra logging

@@ -1,4 +1,4 @@
-group = "com.sojku.dynamic_app_icon"
+group = "com.sojku.adaptive_app_icon"
 version = "1.0-SNAPSHOT"
 
 buildscript {
@@ -27,7 +27,7 @@ plugins {
 }
 
 android {
-    namespace = "com.sojku.dynamic_app_icon"
+    namespace = "com.sojku.adaptive_app_icon"
 
     compileSdk = 36
 

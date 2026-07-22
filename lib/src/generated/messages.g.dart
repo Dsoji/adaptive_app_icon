@@ -158,7 +158,7 @@ class DynamicAppIconHostApi {
   ///
   /// Async because iOS reports success/failure through a completion handler.
   Future<void> setIcon(SetIconRequest request) async {
-    final String pigeonVar_channelName = 'dev.flutter.pigeon.dynamic_app_icon.DynamicAppIconHostApi.setIcon$pigeonVar_messageChannelSuffix';
+    final String pigeonVar_channelName = 'dev.flutter.pigeon.adaptive_app_icon.DynamicAppIconHostApi.setIcon$pigeonVar_messageChannelSuffix';
     final BasicMessageChannel<Object?> pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
@@ -182,7 +182,7 @@ class DynamicAppIconHostApi {
   /// Returns the name of the currently active icon, or `null` if the primary
   /// icon is active.
   Future<String?> getIcon(List<AndroidIconComponent>? androidComponents) async {
-    final String pigeonVar_channelName = 'dev.flutter.pigeon.dynamic_app_icon.DynamicAppIconHostApi.getIcon$pigeonVar_messageChannelSuffix';
+    final String pigeonVar_channelName = 'dev.flutter.pigeon.adaptive_app_icon.DynamicAppIconHostApi.getIcon$pigeonVar_messageChannelSuffix';
     final BasicMessageChannel<Object?> pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
@@ -205,7 +205,7 @@ class DynamicAppIconHostApi {
 
   /// Whether alternate icons are supported on this device/config.
   Future<bool> isSupported() async {
-    final String pigeonVar_channelName = 'dev.flutter.pigeon.dynamic_app_icon.DynamicAppIconHostApi.isSupported$pigeonVar_messageChannelSuffix';
+    final String pigeonVar_channelName = 'dev.flutter.pigeon.adaptive_app_icon.DynamicAppIconHostApi.isSupported$pigeonVar_messageChannelSuffix';
     final BasicMessageChannel<Object?> pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
