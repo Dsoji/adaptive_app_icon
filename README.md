@@ -219,3 +219,4 @@ dart run pigeon --input pigeons/messages.dart
 See [`example/`](example/) for a working app with three icon variants, the
 gallery wired onto a settings screen, and cold-start state restoration.
 # adaptive_app_icon
+# adaptive_app_icon
