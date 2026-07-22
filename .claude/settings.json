@@ -1,0 +1,31 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(git -C . status)",
+      "Bash(python3 -c \"import PIL; print\\('PIL ok', PIL.__version__\\)\")",
+      "Bash(python3 \"/private/tmp/claude-501/-Users-snow-Documents-flutter-projects-dynamic-app-icon/ce849756-d226-430e-9351-e30fc7089ded/scratchpad/gen_icons.py\")",
+      "Bash(plutil -lint ios/Runner/Info.plist)",
+      "Bash(flutter test *)",
+      "Bash(jobs)",
+      "Bash(python3 -c ' *)",
+      "Bash(python3 \"/private/tmp/claude-501/-Users-snow-Documents-flutter-projects-dynamic-app-icon/ce849756-d226-430e-9351-e30fc7089ded/scratchpad/gen_ios_icons.py\")",
+      "Bash(xcodebuild -version)",
+      "Bash(pod --version)",
+      "Bash(awk '/Begin PBXResourcesBuildPhase/,/End PBXResourcesBuildPhase/' Runner.xcodeproj/project.pbxproj)",
+      "Bash(python3 \"/private/tmp/claude-501/-Users-snow-Documents-flutter-projects-dynamic-app-icon/ce849756-d226-430e-9351-e30fc7089ded/scratchpad/inject_pbxproj.py\")",
+      "Bash(plutil -lint Runner.xcodeproj/project.pbxproj)",
+      "Bash(awk '/97C146EC1CF9000F007C117D \\\\/\\\\* Resources/,/runOnlyForDeploymentPostprocessing/' Runner.xcodeproj/project.pbxproj)",
+      "Bash(python3 \"/private/tmp/claude-501/-Users-snow-Documents-flutter-projects-dynamic-app-icon/ce849756-d226-430e-9351-e30fc7089ded/scratchpad/gen_all_v2.py\")",
+      "Bash(plutil -extract CFBundleIcons.CFBundleAlternateIcons raw -o - /Users/snow/Documents/flutter_projects/dynamic_app_icon/example/build/ios/Debug-iphonesimulator/Runner.app/Info.plist)",
+      "Bash(xargs -n1 basename)",
+      "Bash(unzip -l ~/Downloads/\"Celestial app icon designs.zip\")",
+      "Bash(unzip -o -j '~/Downloads/Celestial app icon designs.zip' -d /private/tmp/claude-501/-Users-snow-Documents-flutter-projects-dynamic-app-icon/ce849756-d226-430e-9351-e30fc7089ded/scratchpad/celestial)",
+      "Bash(python3 \"/private/tmp/claude-501/-Users-snow-Documents-flutter-projects-dynamic-app-icon/ce849756-d226-430e-9351-e30fc7089ded/scratchpad/recover_from_art.py\")",
+      "Bash(sed -n '1,12p;$p')",
+      "Bash(flutter install *)",
+      "Bash(adb -s emulator-5554 install -r /Users/snow/Documents/flutter_projects/dynamic_app_icon/example/build/app/outputs/flutter-apk/app-debug.apk)",
+      "Bash(/Users/snow/Library/Android/sdk/platform-tools/adb -s emulator-5554 shell am start -n com.sojku.dynamic_app_icon_example/com.sojku.dynamic_app_icon_example.MainActivitySun)",
+      "Bash(/Users/snow/Library/Android/sdk/platform-tools/adb -s emulator-5554 exec-out screencap -p)"
+    ]
+  }
+}
