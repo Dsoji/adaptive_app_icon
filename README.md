@@ -4,6 +4,12 @@ Switch your app's home-screen icon at runtime between **pre-bundled** variants â
 with a config-driven codegen system, a type-safe [Pigeon](https://pub.dev/packages/pigeon)
 bridge, and a drop-in gallery widget for icon selection.
 
+![Switching the app icon at runtime on Android and iOS](https://raw.githubusercontent.com/Dsoji/adaptive_app_icon/main/doc/demo.gif)
+
+*Android (left) and iOS (right): picking a variant from `IconGallery`, the iOS system
+confirmation alert, and the new icon on the home screen.
+[Full-resolution video â†’](https://github.com/Dsoji/adaptive_app_icon/blob/main/doc/demo.mp4)*
+
 | | |
 | --- | --- |
 | **iOS** | `UIApplication.setAlternateIconName(_:)` (iOS 10.3+) |
@@ -218,5 +224,3 @@ dart run pigeon --input pigeons/messages.dart
 
 See [`example/`](example/) for a working app with three icon variants, the
 gallery wired onto a settings screen, and cold-start state restoration.
-# adaptive_app_icon
-# adaptive_app_icon
