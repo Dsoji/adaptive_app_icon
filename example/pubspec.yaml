@@ -44,6 +44,28 @@ dev_dependencies:
   # rules and activating additional ones.
   flutter_lints: ^6.0.0
 
+# Declare every bundled icon variant once, then run:
+#   dart run adaptive_app_icon:generate_icon_config
+# to render the platform assets and wire up Xcode, the Android manifest, and
+# lib/app_icons.g.dart.
+adaptive_app_icon:
+  # Composited under every iOS icon: iOS renders an icon with an alpha channel
+  # as a black square, so the artwork has to be flattened onto something.
+  background: "#000000"
+  icons:
+    # The first entry (or one with `default: true`) is the primary icon.
+    - name: sun
+      image: assets/icons/sun.png
+      label: "Sun"
+
+    - name: moon
+      image: assets/icons/moon.png
+      label: "Moon"
+
+    - name: eclipse
+      image: assets/icons/eclipse.png
+      label: "Eclipse"
+
 # For information on the generic Dart part of this file, see the
 # following page: https://dart.dev/tools/pub/pubspec
 

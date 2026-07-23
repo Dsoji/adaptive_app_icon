@@ -7,10 +7,6 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		DA1C0B0000000000000B0001 /* AppIcon-Moon@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = DA1C0A0000000000000A0001 /* AppIcon-Moon@2x.png */; };
-		DA1C0B0000000000000B0002 /* AppIcon-Moon@3x.png in Resources */ = {isa = PBXBuildFile; fileRef = DA1C0A0000000000000A0002 /* AppIcon-Moon@3x.png */; };
-		DA1C0B0000000000000B0003 /* AppIcon-Eclipse@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = DA1C0A0000000000000A0003 /* AppIcon-Eclipse@2x.png */; };
-		DA1C0B0000000000000B0004 /* AppIcon-Eclipse@3x.png in Resources */ = {isa = PBXBuildFile; fileRef = DA1C0A0000000000000A0004 /* AppIcon-Eclipse@3x.png */; };
 		1498D2341E8E89220040F4C2 /* GeneratedPluginRegistrant.m in Sources */ = {isa = PBXBuildFile; fileRef = 1498D2331E8E89220040F4C2 /* GeneratedPluginRegistrant.m */; };
 		3306670722DB61DF265CB7CA /* Pods_Runner.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 97F1977192DFFB7D7A599BAA /* Pods_Runner.framework */; };
 		331C808B294A63AB00263BE5 /* RunnerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 331C807B294A618700263BE5 /* RunnerTests.swift */; };
@@ -47,10 +43,6 @@
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
-		DA1C0A0000000000000A0001 /* AppIcon-Moon@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "AppIcon-Moon@2x.png"; sourceTree = "<group>"; };
-		DA1C0A0000000000000A0002 /* AppIcon-Moon@3x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "AppIcon-Moon@3x.png"; sourceTree = "<group>"; };
-		DA1C0A0000000000000A0003 /* AppIcon-Eclipse@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "AppIcon-Eclipse@2x.png"; sourceTree = "<group>"; };
-		DA1C0A0000000000000A0004 /* AppIcon-Eclipse@3x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "AppIcon-Eclipse@3x.png"; sourceTree = "<group>"; };
 		128797ED7958542535EF8DB0 /* Pods_RunnerTests.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_RunnerTests.framework; sourceTree = BUILT_PRODUCTS_DIR; };
 		1498D2321E8E86230040F4C2 /* GeneratedPluginRegistrant.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = GeneratedPluginRegistrant.h; sourceTree = "<group>"; };
 		1498D2331E8E89220040F4C2 /* GeneratedPluginRegistrant.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = GeneratedPluginRegistrant.m; sourceTree = "<group>"; };
@@ -163,10 +155,6 @@
 		97C146F01CF9000F007C117D /* Runner */ = {
 			isa = PBXGroup;
 			children = (
-				DA1C0A0000000000000A0001 /* AppIcon-Moon@2x.png */,
-				DA1C0A0000000000000A0002 /* AppIcon-Moon@3x.png */,
-				DA1C0A0000000000000A0003 /* AppIcon-Eclipse@2x.png */,
-				DA1C0A0000000000000A0004 /* AppIcon-Eclipse@3x.png */,
 				97C146FA1CF9000F007C117D /* Main.storyboard */,
 				97C146FD1CF9000F007C117D /* Assets.xcassets */,
 				97C146FF1CF9000F007C117D /* LaunchScreen.storyboard */,
@@ -275,10 +263,6 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				DA1C0B0000000000000B0001 /* AppIcon-Moon@2x.png in Resources */,
-				DA1C0B0000000000000B0002 /* AppIcon-Moon@3x.png in Resources */,
-				DA1C0B0000000000000B0003 /* AppIcon-Eclipse@2x.png in Resources */,
-				DA1C0B0000000000000B0004 /* AppIcon-Eclipse@3x.png in Resources */,
 				97C147011CF9000F007C117D /* LaunchScreen.storyboard in Resources */,
 				3B3967161E833CAA004F5970 /* AppFrameworkInfo.plist in Resources */,
 				97C146FE1CF9000F007C117D /* Assets.xcassets in Resources */,
@@ -489,6 +473,8 @@
 			baseConfigurationReference = 7AFA3C8E1D35360C0083082E /* Release.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_ALTERNATE_APPICON_NAMES = "moon eclipse";
+				ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS = YES;
 				CLANG_ENABLE_MODULES = YES;
 				CURRENT_PROJECT_VERSION = "$(FLUTTER_BUILD_NUMBER)";
 				DEVELOPMENT_TEAM = YYPHCAUH67;
@@ -672,6 +658,8 @@
 			baseConfigurationReference = 9740EEB21CF90195004384FC /* Debug.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_ALTERNATE_APPICON_NAMES = "moon eclipse";
+				ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS = YES;
 				CLANG_ENABLE_MODULES = YES;
 				CURRENT_PROJECT_VERSION = "$(FLUTTER_BUILD_NUMBER)";
 				DEVELOPMENT_TEAM = YYPHCAUH67;
@@ -695,6 +683,8 @@
 			baseConfigurationReference = 7AFA3C8E1D35360C0083082E /* Release.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_ALTERNATE_APPICON_NAMES = "moon eclipse";
+				ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS = YES;
 				CLANG_ENABLE_MODULES = YES;
 				CURRENT_PROJECT_VERSION = "$(FLUTTER_BUILD_NUMBER)";
 				DEVELOPMENT_TEAM = YYPHCAUH67;

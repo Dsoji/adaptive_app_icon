@@ -49,26 +49,51 @@ confirmation alert, and the new icon on the home screen.
 
 ## Quick start (3 steps)
 
-### 1. Declare your icons in `adaptive_app_icon.yaml`
+### 1. Drop your icon art in `assets/` and declare it in `pubspec.yaml`
 
-Create this file at your project root:
+One square PNG per icon — 1024×1024 is the recommended master size. Declare
+them as Flutter assets, then list the variants:
 
 ```yaml
+flutter:
+  assets:
+    - assets/icons/
+
 adaptive_app_icon:
   icons:
     # The first entry (or one with `default: true`) is the primary icon.
-    - name: default
-      ios_asset: AppIcon          # Asset-catalog name of your primary icon
-      android_asset: ic_launcher  # mipmap/drawable resource name
-      preview: assets/icons/default_preview.png
+    - name: classic
+      image: assets/icons/classic.png
       label: "Classic"
 
     - name: neon
-      ios_asset: AppIcon-Neon     # Loose PNG base name in ios/Runner
-      android_asset: ic_launcher_neon
-      preview: assets/icons/neon_preview.png
+      image: assets/icons/neon.png
       label: "Neon"
 ```
+
+That is the whole config for the common case — every platform asset is rendered
+from `image:`. `name` must be `lower_snake_case`: it becomes an iOS app-icon set
+name, an Android component name, and the string you pass to `setIcon`.
+
+<details>
+<summary>Optional keys</summary>
+
+| Key | Scope | Default |
+| --- | --- | --- |
+| `label` | per icon | the `name` |
+| `default` | per icon | first entry in the list |
+| `background` | per icon or top level | `#ffffff` — composited under the iOS icon, which cannot have an alpha channel |
+| `preview` | per icon | the `image` — override to show different art in the gallery |
+| `android_asset` | per icon | `ic_launcher` for the default, `ic_launcher_<name>` otherwise |
+
+Omit `image:` on an icon to keep hand-maintained assets instead: supply
+`ios/Runner/Assets.xcassets/<name>.appiconset` and an `android_asset` resource
+yourself, and codegen will wire them up without rendering anything.
+
+The config can also live in a standalone `adaptive_app_icon.yaml` at the project
+root; `pubspec.yaml` wins if both declare an `adaptive_app_icon:` section.
+
+</details>
 
 ### 2. Run the codegen
 
@@ -78,18 +103,30 @@ dart run adaptive_app_icon:generate_icon_config
 
 This **automatically**:
 
-- Injects `CFBundleIcons` / `CFBundleAlternateIcons` into `ios/Runner/Info.plist`.
+- Renders `res/mipmap-*/` launcher PNGs at all five densities (mdpi→xxxhdpi),
+  preserving alpha so launchers can mask them.
+- Renders `ios/Runner/Assets.xcassets/<name>.appiconset` for each icon,
+  flattened onto `background` because **iOS renders an icon with an alpha
+  channel as a black square**.
+- Points the Xcode asset-catalog build settings
+  (`ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS` and
+  `ASSETCATALOG_COMPILER_ALTERNATE_APPICON_NAMES`) at those sets on every build
+  configuration, so **alternates are bundled without touching Copy Bundle
+  Resources** — and Xcode writes `CFBundleAlternateIcons` into the built
+  `Info.plist` itself.
 - Injects `<activity-alias>` blocks into `android/app/src/main/AndroidManifest.xml`
   (one enabled default, the rest disabled), wrapped in
   `adaptive_app_icon:begin/end` markers so re-runs stay idempotent.
 - Generates `lib/app_icons.g.dart` — a typed `List<AppIconAsset>` plus the
   Android component map and an `initDynamicAppIcon()` helper. **No raw strings
   downstream.**
-- **Validates** that the referenced icon assets actually exist and prints clear
-  errors (not silent failures) if any are missing. Warns if you declare more
-  than ~10 icons (binary-size consideration).
+- **Validates** loudly: unreadable sources, sources below 1024px, names that
+  aren't valid platform identifiers, and previews that exist but aren't declared
+  under `flutter: assets:` (a silent placeholder at runtime otherwise).
 
-Re-run it any time you change the YAML.
+Re-run it any time you change the config or the art. Useful flags: `--dry-run`,
+`--verbose`, `--no-images` (wire up existing assets without re-rendering), and
+`--project <dir>`.
 
 ### 3. Register the config and drop in the gallery
 
@@ -129,35 +166,48 @@ final ok = await DynamicAppIcon.isSupported();
 
 | Handled automatically | You must do manually |
 | --- | --- |
-| `Info.plist` icon entries | **Create the actual icon image files** (the codegen never draws art) |
-| `AndroidManifest.xml` aliases (incl. moving the launcher off `MainActivity`) | **iOS:** add the loose alternate PNGs to the Xcode target's *Copy Bundle Resources* |
-| Typed Dart config | **Android:** place `mipmap` resources for each `android_asset` at every density |
-| Asset-existence validation | Provide `preview` PNGs for the gallery |
+| Android density PNGs and iOS app-icon sets, rendered from one source each | **Draw the art** — one square PNG per icon (the codegen never invents art) |
+| Xcode asset-catalog build settings, so alternates bundle without Copy Bundle Resources surgery | Declare the assets folder under `flutter: assets:` so gallery previews load |
+| `AndroidManifest.xml` aliases (incl. moving the launcher off `MainActivity`) | |
+| Typed Dart config | |
+| Source, name, and preview validation | |
 
-### Creating the icon files
+### What lands where
 
-- **iOS.** Your **primary** icon lives in the asset catalog (`Assets.xcassets/AppIcon.appiconset`)
-  as usual. Each **alternate** icon must be added as **loose PNG files** named
-  `<ios_asset>@2x.png` (120×120) and `<ios_asset>@3x.png` (180×180) inside
-  `ios/Runner/`, then added to the Runner target's **Copy Bundle Resources**
-  build phase (open `Runner.xcworkspace` → Runner target → Build Phases → drag
-  the files in). The codegen validates the files exist but does **not** edit the
-  Xcode project, so this one-time step is manual. **If you skip it the icon
-  turns blank/white** — the file simply isn't in the bundle.
+- **iOS.** Every icon becomes an app-icon set in `Assets.xcassets`: the default
+  takes over `AppIcon.appiconset`, and each alternate gets `<name>.appiconset`.
+  Naming the set after the icon is deliberate — the name Xcode registers in
+  `CFBundleAlternateIcons` is then the same string you pass to `setIcon`, so
+  nothing has to be translated at runtime. Sets are written in the single-size
+  (1024) Xcode 14+ format and the asset compiler derives the device sizes.
 
-  > **iOS icons must be opaque and full-bleed** — no transparency and no
-  > pre-rounded corners. iOS applies its own icon mask; an image with an alpha
-  > channel renders as a colorless/black square.
-- **Android.** Each `android_asset` must exist as a launcher resource under
-  `android/app/src/main/res/mipmap-*/` for the usual densities
-  (mdpi→xxxhdpi). Adaptive icons (`mipmap-anydpi-v26/*.xml`) work too. The
-  codegen turns **every** icon into an `<activity-alias>` and removes the
-  `LAUNCHER` intent-filter from your `MainActivity`, so the currently-running
-  activity is never disabled during a switch (doing so crashes the app).
+  > Icons are flattened onto `background` because **iOS renders an icon with an
+  > alpha channel as a black square**. Set `background:` to match your art; the
+  > default is white.
+- **Android.** Each icon is rendered to `res/mipmap-<density>/<android_asset>.png`
+  at all five densities with alpha intact. The codegen turns **every** icon into
+  an `<activity-alias>` and removes the `LAUNCHER` intent-filter from your
+  `MainActivity`, so the currently-running activity is never disabled during a
+  switch (doing so crashes the app). Icons only get legacy launcher PNGs today —
+  adaptive icons (`mipmap-anydpi-v26/*.xml`) are not generated, though you can
+  hand-maintain them and point `android_asset` at them.
 
-The preview thumbnails (`preview:`) are ordinary Flutter assets you control —
-use **flat PNGs**, not the platform icon files, because real launcher icons
-carry OS-specific masking/sizing that won't render consistently in-app.
+Gallery previews default to the same `image:` you already declared, so there is
+no fourth file to keep in sync. Override `preview:` only when you want the
+in-app thumbnail to differ from the launcher art.
+
+### Migrating from the loose-PNG layout
+
+Earlier versions bundled alternates as loose `AppIcon-Neon@2x.png` files in
+`ios/Runner/` and needed a manual *Copy Bundle Resources* step. If you are
+coming from that:
+
+1. Delete the `ios_asset:` keys — codegen now errors on them, since app-icon set
+   names are derived. Add `image:` to each icon instead.
+2. Delete the loose `AppIcon-*@2x.png` / `@3x.png` files in Xcode (which also
+   removes them from Copy Bundle Resources). Codegen warns while any remain.
+3. Re-run the codegen. It also strips the `CFBundleIcons` block it used to write
+   into `ios/Runner/Info.plist`, which now points at files that no longer exist.
 
 ---
 

@@ -66,36 +66,5 @@
 			<string>UIInterfaceOrientationLandscapeLeft</string>
 			<string>UIInterfaceOrientationLandscapeRight</string>
 		</array>
-		<key>CFBundleIcons</key>
-		<dict>
-			<key>CFBundlePrimaryIcon</key>
-			<dict>
-				<key>CFBundleIconFiles</key>
-				<array>
-					<string>AppIcon</string>
-				</array>
-			</dict>
-			<key>CFBundleAlternateIcons</key>
-			<dict>
-				<key>moon</key>
-				<dict>
-					<key>CFBundleIconFiles</key>
-					<array>
-						<string>AppIcon-Moon</string>
-					</array>
-					<key>UIPrerenderedIcon</key>
-					<false/>
-				</dict>
-				<key>eclipse</key>
-				<dict>
-					<key>CFBundleIconFiles</key>
-					<array>
-						<string>AppIcon-Eclipse</string>
-					</array>
-					<key>UIPrerenderedIcon</key>
-					<false/>
-				</dict>
-			</dict>
-		</dict>
 	</dict>
 </plist>
