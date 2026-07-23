@@ -49,6 +49,12 @@ confirmation alert, and the new icon on the home screen.
 
 ## Quick start (3 steps)
 
+```sh
+flutter pub add adaptive_app_icon
+```
+
+Requires **Xcode 14+** to build for iOS (see [limitations](#known-limitations--review-notes)).
+
 ### 1. Drop your icon art in `assets/` and declare it in `pubspec.yaml`
 
 One square PNG per icon — 1024×1024 is the recommended master size. Declare
@@ -228,8 +234,17 @@ Other notes:
 
 - **iOS always shows a confirmation alert** on switch; there is no API to
   suppress it.
-- **iPad.** This package writes the iPhone `CFBundleIcons` entry. For dedicated
-  iPad alternate icons add a `CFBundleIcons~ipad` entry with 152/167 px assets.
+- **Xcode 14+ is required to build for iOS.** Alternate icons are bundled via
+  `ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS`, which older Xcode ignores —
+  the app would build cleanly with the alternates missing from the bundle.
+- **iPad icons are generated too.** Because the asset compiler derives every
+  device size from the 1024 master, each icon set yields the iPad variant
+  (`<name>76x76@2x~ipad.png`) alongside the iPhone one; no separate
+  `CFBundleIcons~ipad` entry or extra art is needed.
+- **Android adaptive icons are not generated.** Icons ship as legacy launcher
+  PNGs, which Android 8+ launchers mask and shrink inside the system shape. To
+  control that, hand-maintain `mipmap-anydpi-v26/*.xml` and point
+  `android_asset` at it.
 - **Android package assumption.** Generated component names use your module's
   `namespace`. If your `applicationId` differs from your `namespace`, verify the
   alias names resolve on-device.
