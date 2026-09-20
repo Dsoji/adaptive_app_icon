@@ -1,4 +1,4 @@
-# adaptive_app_icon
+1# adaptive_app_icon
 
 Switch your app's home-screen icon at runtime between **pre-bundled** variants —
 with a config-driven codegen system, a type-safe [Pigeon](https://pub.dev/packages/pigeon)
