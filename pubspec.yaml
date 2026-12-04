@@ -2,7 +2,7 @@ name: adaptive_app_icon
 description: >-
   Switch your app's home-screen icon at runtime between pre-bundled variants,
   with a config-driven codegen system and a drop-in icon gallery widget.
-version: 0.2.0
+version: 0.2.1
 homepage: https://github.com/Dsoji/adaptive_app_icon
 repository: https://github.com/Dsoji/adaptive_app_icon
 issue_tracker: https://github.com/Dsoji/adaptive_app_icon/issues
@@ -27,12 +27,17 @@ dependencies:
   # and must be regular dependencies so consumers can run the codegen via
   # `dart run adaptive_app_icon:generate_icon_config`.
   yaml: ^3.1.2
-  xml: ^7.0.1
+  # Capped below 7.0.0: several common dev-dependency chains (e.g.
+  # flutter_gen_runner, via flutter_gen_core) still pin `xml: ^6.0.0` and
+  # can't resolve against 7.x. Everything we use from this package has been
+  # stable since 6.5.0.
+  xml: '>=6.5.0 <7.0.0'
   path: ^1.9.0
   # Build-time only: renders the Android density PNGs and iOS app-icon sets from
   # each icon's single source image. Never imported by runtime code, so it is
-  # tree-shaken out of your app binary.
-  image: ^4.9.1
+  # tree-shaken out of your app binary. Capped below 4.9.0: that's where this
+  # package started requiring `xml: ^7.0.1` (see above).
+  image: '>=4.8.0 <4.9.0'
 
 dev_dependencies:
   flutter_test:

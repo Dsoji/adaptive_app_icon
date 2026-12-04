@@ -1,3 +1,14 @@
+## 0.2.1
+
+**Fixed**
+
+* Relaxed `image` to `>=4.8.0 <4.9.0` and `xml` to `>=6.5.0 <7.0.0`. `image`
+  4.9.0+ requires `xml: ^7.0.1`, which conflicts with the `xml: ^6.0.0` that
+  `flutter_gen_runner` (via `flutter_gen_core`) and several other common
+  packages still pin — consuming apps using those couldn't resolve
+  dependencies at all. Nothing this package uses needs `image` 4.9.x or
+  `xml` 7.x.
+
 ## 0.2.0
 
 **Added**
