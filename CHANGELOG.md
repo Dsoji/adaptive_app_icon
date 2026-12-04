@@ -1,3 +1,15 @@
+## 0.2.0
+
+**Added**
+
+* Android adaptive icons: codegen now also renders an inset
+  `<android_asset>_foreground.png` per density and a
+  `mipmap-anydpi-v26/<android_asset>.xml` + `values/colors.xml` background
+  color for every icon with `image:`, so alternates get the masked/shadowed
+  adaptive-icon treatment on Android 8+ instead of a legacy square icon.
+* CI (`flutter analyze`, `dart format`, `flutter test`, and debug builds for
+  both Android and iOS) runs on every push and pull request.
+
 ## 0.1.0
 
 Declare one source image per icon; the codegen produces every platform asset and
@@ -32,11 +44,6 @@ bundles it. No hand-cut densities, and no Xcode *Copy Bundle Resources* step.
 * `--no-images` wires up existing assets without re-rendering.
 * Codegen warns when a preview isn't declared under `flutter: assets:`, which
   otherwise shows a placeholder at runtime with no error.
-* Android adaptive icons: codegen now also renders an inset
-  `<android_asset>_foreground.png` per density and a
-  `mipmap-anydpi-v26/<android_asset>.xml` + `values/colors.xml` background
-  color for every icon with `image:`, so alternates get the masked/shadowed
-  adaptive-icon treatment on Android 8+ instead of a legacy square icon.
 
 **Fixed**
 

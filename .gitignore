@@ -34,3 +34,6 @@ migrate_working_dir/
 
 # Source screen recording for doc/demo.gif (large; the derived mp4/gif are committed)
 example/assets/sample_video.MOV
+
+# Unrelated nested repo, not part of this package
+/hexchange-mobile/
