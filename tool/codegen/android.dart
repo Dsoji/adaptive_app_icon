@@ -181,6 +181,106 @@ String _resolveClass(String name, String package) {
   return name;
 }
 
+/// The `values/colors.xml` color name backing [icon]'s adaptive-icon
+/// background layer.
+String _backgroundColorName(IconSpec icon) => icon.isDefault
+    ? 'ic_launcher_background'
+    : 'ic_launcher_background_${icon.name}';
+
+/// Writes `res/mipmap-anydpi-v26/<androidAsset>.xml` for every icon that
+/// renders its own images, pointing Android 8+'s adaptive-icon mask at the
+/// inset foreground (from [writeAndroidAdaptiveForeground]) and a solid
+/// background color. Devices below API 26 ignore this and fall back to the
+/// legacy density PNGs written alongside it.
+void writeAdaptiveIcons(
+  String projectDir,
+  List<IconSpec> icons, {
+  required bool dryRun,
+  required void Function(String) log,
+}) {
+  final generating = icons.where((i) => i.generatesImages).toList();
+  if (generating.isEmpty) return;
+
+  _writeBackgroundColors(projectDir, generating, dryRun: dryRun);
+
+  final dir = Directory(
+    p.join(
+      projectDir,
+      'android',
+      'app',
+      'src',
+      'main',
+      'res',
+      'mipmap-anydpi-v26',
+    ),
+  );
+  if (!dryRun) dir.createSync(recursive: true);
+
+  for (final icon in generating) {
+    final file = File(p.join(dir.path, '${icon.androidAsset}.xml'));
+    final xml =
+        '<?xml version="1.0" encoding="utf-8"?>\n'
+        '<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">\n'
+        '    <background android:drawable="@color/${_backgroundColorName(icon)}" />\n'
+        '    <foreground android:drawable="@mipmap/${icon.androidAsset}_foreground" />\n'
+        '</adaptive-icon>\n';
+    if (!dryRun) file.writeAsStringSync(xml);
+  }
+  log(
+    '${dryRun ? 'Would write' : 'Wrote'} ${generating.length} adaptive-icon '
+    'XML(s) under mipmap-anydpi-v26/.',
+  );
+}
+
+/// Rewrites the generated color entries of `values/colors.xml`, leaving any
+/// hand-written colors in the file untouched.
+void _writeBackgroundColors(
+  String projectDir,
+  List<IconSpec> icons, {
+  required bool dryRun,
+}) {
+  final file = File(
+    p.join(
+      projectDir,
+      'android',
+      'app',
+      'src',
+      'main',
+      'res',
+      'values',
+      'colors.xml',
+    ),
+  );
+
+  final doc = file.existsSync()
+      ? XmlDocument.parse(file.readAsStringSync())
+      : XmlDocument.parse('<resources>\n</resources>\n');
+  final resources = doc.rootElement;
+
+  // Drop any previously-generated background colors before rewriting them.
+  for (final stale in resources.children.whereType<XmlElement>().where(
+    (e) => (e.getAttribute('name') ?? '').startsWith('ic_launcher_background'),
+  ).toList()) {
+    resources.children.remove(stale);
+  }
+
+  final buffer = StringBuffer();
+  for (final icon in icons) {
+    final hex = icon.background.toRadixString(16).padLeft(6, '0');
+    buffer.writeln(
+      '<color name="${_backgroundColorName(icon)}">#$hex</color>',
+    );
+  }
+  resources.children.addAll(
+    XmlDocumentFragment.parse(buffer.toString()).children.map((n) => n.copy()),
+  );
+
+  if (!dryRun) {
+    file.parent.createSync(recursive: true);
+    file.writeAsStringSync('${doc.toXmlString(pretty: true, indent: '    ')}\n');
+  }
+}
+
 /// Removes the previously-generated `<activity-alias>` region (between the
 /// begin/end marker comments), if present.
 void _removeGeneratedRegion(XmlElement application) {

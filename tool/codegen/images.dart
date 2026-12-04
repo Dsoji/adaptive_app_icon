@@ -68,6 +68,49 @@ List<String> writeAndroidDensities(
   return written;
 }
 
+/// Adaptive-icon layer canvas sizes (108dp per density), the convention
+/// Android expects for `mipmap-anydpi-v26` foreground/background layers.
+const Map<String, int> androidAdaptiveSizes = <String, int>{
+  'mdpi': 108,
+  'hdpi': 162,
+  'xhdpi': 216,
+  'xxhdpi': 324,
+  'xxxhdpi': 432,
+};
+
+/// Writes `res/mipmap-<density>/<androidAsset>_foreground.png`: the source
+/// inset to Android's adaptive-icon safe zone (the centre 72/108 of the
+/// canvas) so the system mask doesn't crop it, alpha preserved.
+List<String> writeAndroidAdaptiveForeground(
+  String projectDir,
+  IconSpec icon,
+  img.Image source, {
+  required bool dryRun,
+}) {
+  final res = p.join(projectDir, 'android', 'app', 'src', 'main', 'res');
+  final written = <String>[];
+
+  androidAdaptiveSizes.forEach((density, canvasSize) {
+    final dir = Directory(p.join(res, 'mipmap-$density'));
+    final file = File(p.join(dir.path, '${icon.androidAsset}_foreground.png'));
+    if (!dryRun) {
+      dir.createSync(recursive: true);
+      file.writeAsBytesSync(img.encodePng(_inset(source, canvasSize)));
+    }
+    written.add(p.relative(file.path, from: projectDir));
+  });
+
+  return written;
+}
+
+/// Centres [source] within a transparent [canvasSize] canvas at Android's
+/// 72/108 safe-zone ratio, so the adaptive-icon mask doesn't crop it.
+img.Image _inset(img.Image source, int canvasSize) {
+  final canvas = img.Image(width: canvasSize, height: canvasSize, numChannels: 4);
+  final visible = (canvasSize * 72 / 108).round();
+  return img.compositeImage(canvas, _resize(source, visible), center: true);
+}
+
 /// Writes `ios/Runner/Assets.xcassets/<set>.appiconset/` as a single-size
 /// (1024) Xcode 14+ app-icon set, flattened onto the icon's background.
 ///

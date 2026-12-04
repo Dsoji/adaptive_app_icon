@@ -1,4 +1,6 @@
-1# adaptive_app_icon
+# adaptive_app_icon
+
+[![CI](https://github.com/Dsoji/adaptive_app_icon/actions/workflows/ci.yml/badge.svg)](https://github.com/Dsoji/adaptive_app_icon/actions/workflows/ci.yml)
 
 Switch your app's home-screen icon at runtime between **pre-bundled** variants —
 with a config-driven codegen system, a type-safe [Pigeon](https://pub.dev/packages/pigeon)
@@ -191,12 +193,15 @@ final ok = await DynamicAppIcon.isSupported();
   > alpha channel as a black square**. Set `background:` to match your art; the
   > default is white.
 - **Android.** Each icon is rendered to `res/mipmap-<density>/<android_asset>.png`
-  at all five densities with alpha intact. The codegen turns **every** icon into
-  an `<activity-alias>` and removes the `LAUNCHER` intent-filter from your
+  at all five densities with alpha intact, plus an adaptive-icon layer: an inset
+  `<android_asset>_foreground.png` at each density and a
+  `res/mipmap-anydpi-v26/<android_asset>.xml` pointing at it and at a solid
+  `background` color written into `res/values/colors.xml`. Android 8+ launchers
+  use the adaptive version and mask/shadow it like any other icon; older devices
+  fall back to the legacy PNG automatically. The codegen turns **every** icon
+  into an `<activity-alias>` and removes the `LAUNCHER` intent-filter from your
   `MainActivity`, so the currently-running activity is never disabled during a
-  switch (doing so crashes the app). Icons only get legacy launcher PNGs today —
-  adaptive icons (`mipmap-anydpi-v26/*.xml`) are not generated, though you can
-  hand-maintain them and point `android_asset` at them.
+  switch (doing so crashes the app).
 
 Gallery previews default to the same `image:` you already declared, so there is
 no fourth file to keep in sync. Override `preview:` only when you want the
@@ -241,10 +246,6 @@ Other notes:
   device size from the 1024 master, each icon set yields the iPad variant
   (`<name>76x76@2x~ipad.png`) alongside the iPhone one; no separate
   `CFBundleIcons~ipad` entry or extra art is needed.
-- **Android adaptive icons are not generated.** Icons ship as legacy launcher
-  PNGs, which Android 8+ launchers mask and shrink inside the system shape. To
-  control that, hand-maintain `mipmap-anydpi-v26/*.xml` and point
-  `android_asset` at it.
 - **Android package assumption.** Generated component names use your module's
   `namespace`. If your `applicationId` differs from your `namespace`, verify the
   alias names resolve on-device.

@@ -100,6 +100,7 @@ Future<void> generateIconConfig(List<String> args) async {
         dryRun: dryRun,
         log: _log,
       );
+      writeAdaptiveIcons(projectDir, icons, dryRun: dryRun, log: _log);
     } else {
       _log('No android/ directory - skipping AndroidManifest.xml.');
     }
@@ -161,6 +162,9 @@ void _generateImages(
     if (hasAndroid) {
       written.addAll(
         writeAndroidDensities(projectDir, icon, source, dryRun: dryRun),
+      );
+      written.addAll(
+        writeAndroidAdaptiveForeground(projectDir, icon, source, dryRun: dryRun),
       );
     }
     if (hasIos) {
